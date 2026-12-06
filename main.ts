@@ -15,6 +15,8 @@ function gate(text: string): string {
   if (n < 1 || n > 280) throw new Error(`gate: ${n} characters, need 1-280`);
   if (clean.includes('\n')) throw new Error('gate: must be a single line');
   if (!/\S/.test(clean)) throw new Error('gate: must not be only whitespace');
+  // A promotion line should name the place it promotes.
+  if (!/indonesia/i.test(clean)) throw new Error('gate: line must mention Indonesia');
   return clean;
 }
 
